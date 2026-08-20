@@ -111,6 +111,14 @@ const projectsConfig = [
         technologies: ["Oracle", "Database", "Tool"],
         url: "oracle_helper.exe",
         github: ""
+    },
+    {
+        name: "五子棋在线对战",
+        description: "五子棋在线对战小游戏，支持在线切磋对局",
+        icon: "fas fa-chess",
+        technologies: ["Game", "Online", "Web"],
+        url: "http://wzq.user-lwl.cn",
+        github: ""
     }
 ];
 
