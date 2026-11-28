@@ -9,13 +9,120 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- 背景动画 -->
-    <div class="background-animation">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
+    <!-- 浩瀚银河动态背景 -->
+    <div class="galaxy-scene" aria-hidden="true">
+        <!-- 银河光带：斜贯夜空的星尘带（背景保持原样） -->
+        <div class="milky-way"></div>
+        <!-- 三层视差星空（远/中/近） -->
+        <div class="stars stars-far"></div>
+        <div class="stars stars-mid"></div>
+        <div class="stars stars-near"></div>
+        <!-- 彩色恒星层：橙红巨星与蓝白亮星 -->
+        <div class="stars stars-color"></div>
+        <!-- 微星层：2px 暗星，数量最多，决定星空的整体密度 -->
+        <div class="stars stars-micro"></div>
+        <div class="stars stars-micro-2"></div>
+        <!-- 亮星：带十字星芒的前景星 -->
+        <div class="bright-star bs-1"></div>
+        <div class="bright-star bs-2"></div>
+        <div class="bright-star bs-3"></div>
+        <!-- 彩色亮星：带柔和光晕的橙/蓝恒星 -->
+        <div class="glow-star gs-1"></div>
+        <div class="glow-star gs-2"></div>
+        <div class="glow-star gs-3"></div>
+        <!-- 远景星系：深空中若隐若现的小光斑 -->
+        <div class="deep-galaxy dg-1"></div>
+        <div class="deep-galaxy dg-2"></div>
+        <div class="deep-galaxy dg-3"></div>
+        <!-- 星团：局部密集的细碎星群 -->
+        <div class="cluster cluster-1"></div>
+        <div class="cluster cluster-2"></div>
+        <div class="cluster cluster-3"></div>
+        <div class="cluster cluster-4"></div>
+        <div class="cluster cluster-5"></div>
+        <!-- 星际尘埃：缓缓上浮的光尘 -->
+        <div class="dust dust-1"></div>
+        <div class="dust dust-2"></div>
+        <div class="dust dust-3"></div>
+        <div class="dust dust-4"></div>
+        <div class="dust dust-5"></div>
+        <!-- 流星：运行时由脚本随机生成（见 script.js 的 initRandomMeteors） -->
+    </div>
+
+    <!-- 页面级远景行星：随页面滚动（不放入固定星空层），始终位于内容卡片之下 -->
+    <div class="planet" aria-hidden="true">
+        <!-- 半出画面右缘的土星，环为实心同心环带（C/B/A/F 环 + 卡西尼缝） -->
+        <svg class="planet-svg" viewBox="0 0 140 90" aria-hidden="true">
+            <defs>
+                <!-- 环带径向结构：内淡 C 环 → 亮 B 环 → 卡西尼缝 → A 环 → 细 F 环 -->
+                <radialGradient id="pRingBands" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%"  stop-color="rgba(205,196,178,0)"/>
+                    <stop offset="45%" stop-color="rgba(205,196,178,0)"/>
+                    <stop offset="47%" stop-color="rgba(198,190,172,.09)"/>
+                    <stop offset="55%" stop-color="rgba(220,211,190,.24)"/>
+                    <stop offset="64%" stop-color="rgba(234,224,200,.40)"/>
+                    <stop offset="73%" stop-color="rgba(230,220,196,.36)"/>
+                    <stop offset="76%" stop-color="rgba(216,206,184,.10)"/>
+                    <stop offset="80%" stop-color="rgba(226,216,192,.27)"/>
+                    <stop offset="88%" stop-color="rgba(210,200,178,.18)"/>
+                    <stop offset="93%" stop-color="rgba(204,194,172,.05)"/>
+                    <stop offset="96%" stop-color="rgba(204,194,172,.10)"/>
+                    <stop offset="98%" stop-color="rgba(204,194,172,0)"/>
+                </radialGradient>
+
+                <!-- 球面光照：左上受光，右下渐暗 -->
+                <radialGradient id="pBody" cx="33%" cy="30%" r="92%">
+                    <stop offset="0%"  stop-color="#e2d3b2"/>
+                    <stop offset="32%" stop-color="#bda072"/>
+                    <stop offset="58%" stop-color="#84643d"/>
+                    <stop offset="80%" stop-color="#3a2918"/>
+                    <stop offset="100%" stop-color="#0d0905"/>
+                </radialGradient>
+
+                <!-- 夜半球：晨昏线过渡 -->
+                <linearGradient id="pNight2" x1="0" y1="0" x2="1" y2=".4">
+                    <stop offset="0%"  stop-color="rgba(3,2,9,0)"/>
+                    <stop offset="55%" stop-color="rgba(3,2,9,.30)"/>
+                    <stop offset="100%" stop-color="rgba(3,2,9,.90)"/>
+                </linearGradient>
+
+                <clipPath id="pBodyClip"><circle cx="70" cy="45" r="20"/></clipPath>
+                <!-- 环后半段裁切：环本地坐标上半平面（星球后方） -->
+                <clipPath id="pRingTop"><rect x="-70" y="-70" width="280" height="70"/></clipPath>
+                <!-- 环前半段裁切：下半平面（星球前方） -->
+                <clipPath id="pRingLow"><rect x="-70" y="0" width="280" height="70"/></clipPath>
+            </defs>
+
+            <!-- 环：后半段（星球之后） -->
+            <g transform="translate(70 45) rotate(-18) scale(1 .26)" opacity=".8">
+                <g clip-path="url(#pRingTop)">
+                    <circle r="48" fill="url(#pRingBands)"/>
+                </g>
+            </g>
+
+            <!-- 星球本体 -->
+            <circle cx="70" cy="45" r="20" fill="url(#pBody)"/>
+            <g clip-path="url(#pBodyClip)">
+                <!-- 云带条纹（少量、低对比，远景看不出细节） -->
+                <rect x="48" y="31" width="44" height="3"   fill="rgba(238,224,196,.15)"/>
+                <rect x="48" y="36" width="44" height="2.6" fill="rgba(110,82,52,.22)"/>
+                <rect x="48" y="41" width="44" height="3.4" fill="rgba(232,218,188,.12)"/>
+                <rect x="48" y="46" width="44" height="2.8" fill="rgba(96,70,44,.24)"/>
+                <rect x="48" y="51" width="44" height="2.4" fill="rgba(220,206,178,.09)"/>
+                <rect x="48" y="55" width="44" height="2.6" fill="rgba(84,62,40,.20)"/>
+                <!-- 夜半球 -->
+                <circle cx="70" cy="45" r="20" fill="url(#pNight2)"/>
+            </g>
+            <!-- 大气边缘微光 -->
+            <circle cx="70" cy="45" r="20.3" fill="none" stroke="rgba(255,244,220,.11)" stroke-width=".8"/>
+
+            <!-- 环：前半段（叠在星球之前） -->
+            <g transform="translate(70 45) rotate(-18) scale(1 .26)">
+                <g clip-path="url(#pRingLow)">
+                    <circle r="48" fill="url(#pRingBands)"/>
+                </g>
+            </g>
+        </svg>
     </div>
 
     <!-- 主容器 -->

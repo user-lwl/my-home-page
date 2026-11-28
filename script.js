@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeNavigation();
     loadLinks();
     initializeAnimations();
+    initRandomMeteors();
 });
 
 // 初始化导航
@@ -246,6 +247,96 @@ function initializeAnimations() {
     document.querySelectorAll('.link-card, .project-card, .contact-item').forEach(el => {
         observer.observe(el);
     });
+}
+
+/**
+ * 初始化随机流星
+ *
+ * 在银河背景中按随机间隔生成流星，起点、倾角、长度、飞行距离、
+ * 飞行时长与出现间隔均为随机值，避免固定轨迹的重复感。
+ * 每颗流星播放完动画后自动移除节点，不会持续累积 DOM。
+ * 系统开启"减少动态效果"时不生成流星。
+ *
+ * @author wl.li
+ * @Date 2026-11-28 10:20
+ */
+function initRandomMeteors() {
+    const scene = document.querySelector('.galaxy-scene');
+    if (!scene) {
+        return;
+    }
+    
+    // 尊重系统的“减少动态效果”设置
+    const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+        return;
+    }
+    
+    // 同时存在的流星上限，避免画面杂乱
+    const MAX_ACTIVE = 2;
+    
+    /**
+     * 生成一颗流星，参数全部随机化
+     */
+    function spawnMeteor() {
+        if (scene.querySelectorAll('.meteor').length >= MAX_ACTIVE) {
+            return;
+        }
+        
+        const meteor = document.createElement('div');
+        meteor.className = 'meteor';
+        
+        // 起点：落在画面上方与右侧的天空区域
+        const top = Math.random() * 62;
+        const left = 38 + Math.random() * 72;
+        // 倾角：-18° ~ -52°，始终自右上向左下划过
+        const angle = -(18 + Math.random() * 34);
+        // 尾迹长度：90 ~ 210px
+        const length = 90 + Math.random() * 120;
+        // 飞行距离：屏幕宽度的 22vw ~ 46vw
+        const distance = 22 + Math.random() * 24;
+        // 飞行时长：0.9 ~ 1.9s，短流星划得更快
+        const duration = 0.9 + Math.random();
+        
+        meteor.style.top = top + '%';
+        meteor.style.left = left + '%';
+        meteor.style.width = length + 'px';
+        meteor.style.height = (1 + Math.random() * 1.4).toFixed(2) + 'px';
+        meteor.style.setProperty('--meteor-angle', angle.toFixed(1) + 'deg');
+        meteor.style.setProperty('--meteor-tx', '-' + distance.toFixed(1) + 'vw');
+        meteor.style.setProperty('--meteor-duration', duration.toFixed(2) + 's');
+        
+        // 约三成流星偏冷白，其余偏暖白，模拟真实流星的色温差异
+        if (Math.random() < 0.3) {
+            meteor.style.background = 'linear-gradient(90deg, #eaf4ff 0%, rgba(190,220,255,.85) 30%, rgba(150,190,255,0) 100%)';
+        }
+        
+        // 动画结束后移除节点
+        meteor.addEventListener('animationend', function() {
+            meteor.remove();
+        });
+        // 兜底移除：动画被系统中断时也能清理，避免节点堆积
+        setTimeout(function() {
+            meteor.remove();
+        }, (duration + 1) * 1000);
+        
+        scene.appendChild(meteor);
+    }
+    
+    /**
+     * 递归排期：每次间隔 1.2 ~ 5s 随机
+     */
+    function scheduleNext() {
+        setTimeout(function() {
+            spawnMeteor();
+            scheduleNext();
+        }, 1200 + Math.random() * 3800);
+    }
+    
+    // 首颗流星稍早出现，避免进入页面后长时间没有流星
+    setTimeout(spawnMeteor, 600);
+    scheduleNext();
 }
 
 // 键盘快捷键
