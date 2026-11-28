@@ -105,11 +105,11 @@ const projectsConfig = [
         github: ""
     },
     {
-        name: "Oracle管理工具",
+        name: "DatabaseHelper",
         description: "Oracle数据库管理工具，支持数据查询和管理操作",
         icon: "fas fa-database",
         technologies: ["Oracle", "Database", "Tool"],
-        url: "oracle_helper.exe",
+        url: "DatabaseHelper.exe",
         github: ""
     },
     {
