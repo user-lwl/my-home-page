@@ -113,6 +113,14 @@ const projectsConfig = [
         github: ""
     },
     {
+        name: "DBF编辑器",
+        description: "DBF数据表文件查看与编辑工具",
+        icon: "fas fa-table",
+        technologies: ["DBF", "Database", "Tool"],
+        url: "DbfEditor.exe",
+        github: ""
+    },
+    {
         name: "五子棋在线对战",
         description: "五子棋在线对战小游戏，支持在线切磋对局",
         icon: "fas fa-chess",
