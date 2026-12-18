@@ -818,14 +818,17 @@ body {
     }
 }
 
-.section-title {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    background: linear-gradient(135deg, #00d4ff 0%, #ffffff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+/* 仅供读屏器与 SEO 使用的隐藏标题：可见标题由导航页签承担，避免文案重复 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* 链接网格 */
@@ -914,6 +917,43 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
+}
+
+/* 作品分组：在线网站与桌面应用分开，各带标题和说明，避免混排分不清 */
+.project-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* 分组标题行：左侧竖线强调，标题 + 一句灰色说明 */
+.project-group-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+    margin-bottom: 1.25rem;
+    padding-left: 0.8rem;
+    border-left: 3px solid #00d4ff;
+}
+
+.project-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.project-group-title i {
+    color: #00d4ff;
+    font-size: 1rem;
+}
+
+.project-group-desc {
+    color: #999999;
+    font-size: 0.85rem;
 }
 
 .project-card {
@@ -1227,10 +1267,6 @@ body {
     
     .profile-info h1 {
         font-size: 1.8rem;
-    }
-    
-    .section-title {
-        font-size: 1.5rem;
     }
     
     .link-card,

@@ -71,6 +71,7 @@ const defaultLinks = [
 ];
 
 // 实用工具配置
+// type: "web" 表示在线网站（浏览器直接访问），"app" 表示桌面应用（本地程序，点击卡片下载）
 const projectsConfig = [
     {
         name: "AI零代码应用生成平台",
@@ -78,6 +79,7 @@ const projectsConfig = [
         icon: "fas fa-magic",
         technologies: ["AI", "LangChain4j", "No-Code"],
         url: "https://ai.user-lwl.cn/",
+        type: "web",
         github: ""
     },
     {
@@ -86,6 +88,7 @@ const projectsConfig = [
         icon: "fas fa-comments",
         technologies: ["AI", "Chat", "Web"],
         url: "http://chat.user-lwl.cn",
+        type: "web",
         github: ""
     },
     {
@@ -94,6 +97,7 @@ const projectsConfig = [
         icon: "fas fa-shield-alt",
         technologies: ["Encryption", "Fun", "Custom"],
         url: "http://bb.user-lwl.cn",
+        type: "web",
         github: ""
     },
     {
@@ -102,22 +106,34 @@ const projectsConfig = [
         icon: "fas fa-code",
         technologies: ["SQL", "Generator", "Database"],
         url: "http://sql.user-lwl.cn",
+        type: "web",
         github: ""
     },
     {
         name: "DatabaseHelper",
-        description: "Oracle数据库管理工具，支持数据查询和管理操作",
+        description: "支持Oracle、MySQL、SQL Server的数据库管理工具，可进行数据查询与管理操作",
         icon: "fas fa-database",
-        technologies: ["Oracle", "Database", "Tool"],
+        technologies: ["Oracle", "MySQL", "SQL Server"],
         url: "DatabaseHelper.exe",
+        type: "app",
         github: ""
     },
     {
         name: "DBF编辑器",
-        description: "DBF数据表文件查看与编辑工具",
+        description: "DBF数据表查看与编辑工具，支持字段与记录编辑、编码切换及数据导出",
         icon: "fas fa-table",
         technologies: ["DBF", "Database", "Tool"],
         url: "DbfEditor.exe",
+        type: "app",
+        github: ""
+    },
+    {
+        name: "ReadTrans 英语精读与翻译",
+        description: "英语精读与翻译辅助工具，帮助阅读和翻译英文内容",
+        icon: "fas fa-language",
+        technologies: ["English", "Translation", "Tool"],
+        url: "ReadTrans.exe",
+        type: "app",
         github: ""
     },
     {
@@ -126,6 +142,7 @@ const projectsConfig = [
         icon: "fas fa-chess",
         technologies: ["Game", "Online", "Web"],
         url: "http://wzq.user-lwl.cn",
+        type: "web",
         github: ""
     }
 ];
@@ -221,15 +238,30 @@ function applyThemeConfig() {
     root.style.setProperty('--text-secondary', themeConfig.textSecondary);
 }
 
-// 加载项目信息
+/**
+ * 加载项目信息
+ *
+ * 按 project.type 分组渲染：web 渲染到 #webProjects，app 渲染到 #appProjects；
+ * 未填写 type 时按链接后缀兜底判断（.exe 视为桌面应用，其余视为网站）。
+ * 某一组没有数据时隐藏整个分组（标题与说明不显示）。
+ *
+ * @author wl.li
+ * @Date 2026-12-18 10:30
+ */
 function loadProjects() {
-    const projectsGrid = document.querySelector('.projects-grid');
-    if (!projectsGrid) return;
+    const webGrid = document.getElementById('webProjects');
+    const appGrid = document.getElementById('appProjects');
+    if (!webGrid || !appGrid) return;
     
     // 清空现有内容
-    projectsGrid.innerHTML = '';
+    webGrid.innerHTML = '';
+    appGrid.innerHTML = '';
     
     projectsConfig.forEach(project => {
+        // 未显式指定 type 时，按链接后缀兜底判断
+        const isApp = project.type ? project.type === 'app' : (project.url || '').endsWith('.exe');
+        const grid = isApp ? appGrid : webGrid;
+        
         const projectCard = document.createElement('div');
         projectCard.className = 'project-card';
         
@@ -252,10 +284,10 @@ function loadProjects() {
         if (project.url) {
             projectCard.style.cursor = 'pointer';
             projectCard.addEventListener('click', () => {
-                // 如果是exe文件，使用download属性下载
+                // 如果是exe文件，使用download属性下载；追加时间戳参数，避免下载到浏览器缓存的旧版本程序
                 if (project.url.endsWith('.exe')) {
                     const a = document.createElement('a');
-                    a.href = project.url;
+                    a.href = `${project.url}?v=${Date.now()}`;
                     a.download = project.url.split('/').pop();
                     document.body.appendChild(a);
                     a.click();
@@ -266,7 +298,13 @@ function loadProjects() {
             });
         }
         
-        projectsGrid.appendChild(projectCard);
+        grid.appendChild(projectCard);
+    });
+    
+    // 空分组整体隐藏，避免出现只有标题没有卡片的区域
+    document.querySelectorAll('.project-group').forEach(group => {
+        const grid = group.querySelector('.projects-grid');
+        group.style.display = grid && grid.children.length > 0 ? '' : 'none';
     });
 }
 

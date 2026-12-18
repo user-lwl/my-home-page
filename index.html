@@ -3,9 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 禁止浏览器缓存页面本身，避免更新后仍展示旧页面 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>user-lwl 的代码小窝</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-    <link rel="stylesheet" href="style.css">
+    <!-- 样式表附带时间戳参数，每次打开页面都取最新样式，避免命中旧缓存 -->
+    <script>
+        document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');
+    </script>
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
@@ -168,7 +176,8 @@
         <main class="content">
             <!-- 我的链接页面 -->
             <section class="content-section active" id="links">
-                <h2 class="section-title">我的网站</h2>
+                <!-- 可见标题由导航页签承担，这里仅保留语义标题供读屏器与 SEO 使用 -->
+                <h2 class="sr-only">我的链接</h2>
                 <div class="links-grid" id="linksContainer">
                     <!-- 链接将通过 JavaScript 动态生成 -->
                 </div>
@@ -176,26 +185,29 @@
 
             <!-- 实用工具页面 -->
             <section class="content-section" id="projects">
-                <h2 class="section-title">实用工具</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-icon">
-                            <i class="fas fa-rocket"></i>
+                <h2 class="sr-only">我的作品</h2>
+                <!-- 作品按类型分组渲染（数据见 config.js 的 projectsConfig，type 为 web / app） -->
+                <div class="project-groups">
+                    <div class="project-group" data-type="web">
+                        <div class="project-group-header">
+                            <h3 class="project-group-title"><i class="fas fa-globe"></i>在线网站</h3>
+                            <span class="project-group-desc">浏览器直接打开即可使用，无需安装</span>
                         </div>
-                        <h3>项目名称</h3>
-                        <p>项目描述...</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                        </div>
+                        <div class="projects-grid" id="webProjects"></div>
                     </div>
-                    <!-- 更多项目卡片可以在这里添加 -->
+                    <div class="project-group" data-type="app">
+                        <div class="project-group-header">
+                            <h3 class="project-group-title"><i class="fas fa-desktop"></i>桌面应用</h3>
+                            <span class="project-group-desc">Windows 本地程序，点击卡片下载</span>
+                        </div>
+                        <div class="projects-grid" id="appProjects"></div>
+                    </div>
                 </div>
             </section>
 
             <!-- 联系方式页面 -->
             <section class="content-section" id="contact">
-                <h2 class="section-title">联系方式</h2>
+                <h2 class="sr-only">联系方式</h2>
                 <div class="contact-grid">
                     <div class="contact-item">
                         <i class="fas fa-envelope"></i>
@@ -210,7 +222,7 @@
 
             <!-- 关于我页面 -->
             <section class="content-section" id="about">
-                <h2 class="section-title">关于我</h2>
+                <h2 class="sr-only">关于我</h2>
                 <div class="about-content">
                     <p>这里可以写一些关于你的介绍...</p>
                     <div class="skills">
@@ -268,7 +280,13 @@
         </div>
     </footer>
 
-    <script src="config.js"></script>
-    <script src="script.js"></script>
+    <!-- 本地脚本附带时间戳参数，每次打开页面都取最新脚本，避免命中旧缓存 -->
+    <script>
+        (function () {
+            var v = Date.now();
+            document.write('<script src="config.js?v=' + v + '"><\/script>');
+            document.write('<script src="script.js?v=' + v + '"><\/script>');
+        })();
+    </script>
 </body>
 </html>
